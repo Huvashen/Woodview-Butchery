@@ -19,7 +19,7 @@ export function previewCollectionTimes(settings: StoreSettings, items: OrderLine
     const localDate = new Date(start.getTime() + offset * 86_400_000);
     const date = localDate.toISOString().slice(0, 10);
     if (settings.unavailable_dates.includes(date)) continue;
-    const hours = settings.trading_hours.find((day) => day.day === localDate.getUTCDay() && day.enabled);
+    const hours = (settings.collection_hours ?? settings.trading_hours).find((day) => day.day === localDate.getUTCDay() && day.enabled);
     if (!hours) continue;
     const opens = Date.parse(`${date}T${hours.opens.slice(0, 5)}:00+02:00`);
     const closes = Date.parse(`${date}T${hours.closes.slice(0, 5)}:00+02:00`);

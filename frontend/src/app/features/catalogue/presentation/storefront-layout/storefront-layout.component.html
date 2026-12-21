@@ -1,8 +1,9 @@
 <header class="sticky top-0 z-20 border-b border-stone-200 bg-cream/95 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-4 py-4 sm:px-8">
-    <a routerLink="/" class="block leading-none text-brand-900" aria-label="Woodview Butchery home">
-      <span class="block text-2xl font-black tracking-tight sm:text-3xl">WOODVIEW</span>
-      <span class="mt-1 block text-xs font-bold tracking-[0.36em]">BUTCHERY</span>
+    <a routerLink="/" class="block leading-none text-brand-900" [attr.aria-label]="(store.settings()?.name || 'Woodview Butchery') + ' home'">
+      @if (store.settings()?.logo_url; as logo) { <img [src]="logo" [alt]="store.settings()?.name || 'Woodview Butchery'" class="max-h-14 max-w-40 object-contain" /> }
+      @else if (store.settings()?.name && store.settings()?.name !== 'Woodview Butchery') { <span class="block text-xl font-black tracking-tight sm:text-2xl">{{ store.settings()?.name }}</span> }
+      @else { <span class="block text-2xl font-black tracking-tight sm:text-3xl">WOODVIEW</span><span class="mt-1 block text-xs font-bold tracking-[0.36em]">BUTCHERY</span> }
     </a>
     <nav class="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
       @for (item of navigation; track item.path) {
@@ -29,7 +30,7 @@
 <footer class="mt-12 bg-brand-900 text-white">
   <div class="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
     <div>
-      <p class="text-xl font-black tracking-tight">Woodview Butchery</p>
+      <p class="text-xl font-black tracking-tight">{{ store.settings()?.name || 'Woodview Butchery' }}</p>
       <p class="mt-2 text-sm text-stone-200">Fresh cuts, braai favourites and meals, prepared for collection.</p>
     </div>
     <div>

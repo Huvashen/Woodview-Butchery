@@ -11,6 +11,8 @@ import { ADMIN_ORDERS_REPOSITORY } from './features/admin/domain/admin-orders.re
 import { SupabaseAdminOrdersRepository } from './features/admin/data-access/supabase-admin-orders.repository';
 import { ADMIN_CATALOGUE_REPOSITORY } from './features/admin/domain/admin-catalogue.repository';
 import { SupabaseAdminCatalogueRepository } from './features/admin/data-access/supabase-admin-catalogue.repository';
+import { ADMIN_SETTINGS_REPOSITORY } from './features/admin/domain/admin-settings.repository';
+import { SupabaseAdminSettingsRepository } from './features/admin/data-access/supabase-admin-settings.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,5 +23,6 @@ export const appConfig: ApplicationConfig = {
     { provide: ORDER_REPOSITORY, useExisting: SupabaseOrderRepository },
     { provide: ADMIN_ORDERS_REPOSITORY, useExisting: SupabaseAdminOrdersRepository },
     { provide: ADMIN_CATALOGUE_REPOSITORY, useExisting: SupabaseAdminCatalogueRepository },
+    { provide: ADMIN_SETTINGS_REPOSITORY, useExisting: SupabaseAdminSettingsRepository },
   ]
 };

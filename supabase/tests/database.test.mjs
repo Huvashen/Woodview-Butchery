@@ -140,3 +140,19 @@ describe('admin order lifecycle', () => {
     } finally { await database.exec("reset role; select set_config('request.jwt.claim.sub','',false); update public.products set track_stock=false,stock_quantity=null where slug='lamb-chops';"); }
   });
 });
+
+describe('store configuration', () => {
+  it('saves an atomic promotion and validates collection hours', async () => {
+    const product=(await database.query("select id from public.products where slug='beef-burger'")).rows[0];
+    const draft={name:'Test promotion',kind:'fixed',value:5000,starts_at:'2020-01-01T00:00:00Z',ends_at:'2099-01-01T00:00:00Z',enabled:true,promotion_products:[{product_id:product.id,quantity:1}]};
+    await database.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${adminId}',false);`);
+    try {
+      const id=(await database.query('select public.save_promotion($1::jsonb) as id',[JSON.stringify(draft)])).rows[0].id;
+      await database.query('select public.save_promotion($1::jsonb,$2,0)',[JSON.stringify({...draft,kind:'percentage',value:15}),id]);
+      const result=(await database.query('select kind,value,version from public.promotions where id=$1',[id])).rows[0];
+      assert.deepEqual(result,{kind:'percentage',value:15,version:1});
+      await assert.rejects(database.query('select public.save_promotion($1::jsonb,$2,0)',[JSON.stringify(draft),id]),/promotion has changed/);
+      await assert.rejects(database.query("update public.store_settings set collection_hours='[{\"day\":0,\"opens\":\"00:00\",\"closes\":\"23:00\",\"enabled\":true}]'"),/Collection hours must fall within trading hours/);
+    } finally { await database.exec("reset role; select set_config('request.jwt.claim.sub','',false); delete from public.promotions where name='Test promotion';"); }
+  });
+});
