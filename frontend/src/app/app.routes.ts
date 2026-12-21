@@ -14,6 +14,8 @@ export const routes: Routes = [
       { path: 'specials', loadComponent: cataloguePage, data: { section: 'specials' }, title: 'Specials | Woodview Butchery' },
       { path: 'product/:slug', loadComponent: () => import('./features/catalogue/presentation/product-page/product-page.component').then((module) => module.ProductPageComponent) },
       { path: 'basket', loadComponent: () => import('./features/basket/presentation/basket-page/basket-page.component').then((module) => module.BasketPageComponent), title: 'Basket | Woodview Butchery' },
+      { path: 'checkout', loadComponent: () => import('./features/orders/presentation/checkout-page/checkout-page.component').then((module) => module.CheckoutPageComponent), title: 'Checkout | Woodview Butchery' },
+      { path: 'track/:token', loadComponent: () => import('./features/orders/presentation/order-tracking/order-tracking.component').then((module) => module.OrderTrackingComponent), title: 'Order Tracking | Woodview Butchery' },
       { path: 'contact', loadComponent: () => import('./features/catalogue/presentation/contact-page/contact-page.component').then((module) => module.ContactPageComponent), title: 'Contact | Woodview Butchery' },
     ],
   },

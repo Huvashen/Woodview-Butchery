@@ -59,7 +59,59 @@ describe('catalogue and permissions', () => {
       const updated = await database.query("update public.products set available = false where slug = 'lamb-chops' returning id");
       assert.equal(updated.rows.length, 1);
     } finally {
-      await database.exec('reset role; update public.products set available = true;');
+      await database.exec("reset role; select set_config('request.jwt.claim.sub', '', false); update public.products set available = true;");
+    }
+  });
+});
+
+describe('guest checkout and tracking', () => {
+  it('validates the current price, submits a mixed order once and permits private cancellation', async () => {
+    await database.exec("update public.promotions set enabled = false; update public.store_settings set cooking_method = 'order', cooking_fee_cents = 3000;");
+    const products = (await database.query("select id, slug from public.products where slug in ('lamb-chops', 'boerewors', 'beef-burger')")).rows;
+    const ids = Object.fromEntries(products.map((product) => [product.slug, product.id]));
+    const items = [
+      { product_id: ids['lamb-chops'], quantity: 1000, preparation: 'braaied', options: [{ option_id: 'marinade', choice_id: 'bbq' }], instructions: '' },
+      { product_id: ids.boerewors, quantity: 500, preparation: 'raw', options: [], instructions: '' },
+      { product_id: ids['beef-burger'], quantity: 2, preparation: 'meal', options: [], instructions: '' },
+    ];
+    const request = { submission_id: '20000000-0000-4000-8000-000000000001', customer_name: 'Test Customer', cellphone: '0821234567', collection_asap: true, items, expected_total_cents: 35000 };
+    await database.exec('set role anon');
+    try {
+      const slots = await database.query('select * from public.get_collection_times($1::jsonb)', [JSON.stringify(items)]);
+      assert.ok(slots.rows.length > 0);
+      await assert.rejects(database.query('select public.place_order($1::jsonb)', [JSON.stringify({ ...request, expected_total_cents: 1 })]), /total has changed/);
+      await assert.rejects(database.query("select public.place_order($1::jsonb, 'manual')", [JSON.stringify(request)]), /Administrator access required/);
+      const first = (await database.query('select public.place_order($1::jsonb) as receipt', [JSON.stringify(request)])).rows[0].receipt;
+      assert.equal(first.status, 'new');
+      assert.equal(first.estimated_total_cents, 35000);
+      assert.equal(first.order_items.length, 3);
+      assert.equal(first.customer_name, undefined);
+      assert.equal(first.cellphone, undefined);
+      const retry = (await database.query('select public.place_order($1::jsonb) as receipt', [JSON.stringify(request)])).rows[0].receipt;
+      assert.equal(retry.reference, first.reference);
+      assert.equal(retry.tracking_token, first.tracking_token);
+      const missing = (await database.query('select public.track_order($1::uuid) as receipt', ['20000000-0000-4000-8000-000000000099'])).rows[0].receipt;
+      assert.equal(missing, null);
+      const cancelled = (await database.query('select public.cancel_new_order($1::uuid) as receipt', [first.tracking_token])).rows[0].receipt;
+      assert.equal(cancelled.status, 'cancelled');
+    } finally {
+      await database.exec("reset role; update public.promotions set enabled = true; update public.store_settings set cooking_method = 'free', cooking_fee_cents = 0;");
+    }
+  });
+
+  it('commits tracked stock only once on automatic acceptance', async () => {
+    const product = (await database.query("update public.products set track_stock = true, stock_quantity = 1000 where slug = 'lamb-chops' returning id")).rows[0];
+    await database.exec('update public.store_settings set auto_accept = true; set role anon');
+    const request = { submission_id: '20000000-0000-4000-8000-000000000002', customer_name: 'Test Customer', cellphone: '0821234567', collection_asap: true, items: [{ product_id: product.id, quantity: 500, preparation: 'raw', options: [], instructions: '' }], expected_total_cents: 7500 };
+    try {
+      const first = (await database.query('select public.place_order($1::jsonb) as receipt', [JSON.stringify(request)])).rows[0].receipt;
+      assert.equal(first.status, 'confirmed');
+      await database.query('select public.place_order($1::jsonb)', [JSON.stringify(request)]);
+      const stock = (await database.query('select stock_quantity from public.products where id = $1', [product.id])).rows[0];
+      assert.equal(stock.stock_quantity, 500);
+      await assert.rejects(database.query('select public.cancel_new_order($1::uuid)', [first.tracking_token]), /contact the store/);
+    } finally {
+      await database.exec("reset role; update public.store_settings set auto_accept = false; update public.products set track_stock = false, stock_quantity = null where slug = 'lamb-chops';");
     }
   });
 });
