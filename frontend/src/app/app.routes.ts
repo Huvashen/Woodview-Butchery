@@ -1,8 +1,16 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './features/admin/application/admin.guard';
 
 const cataloguePage = () => import('./features/catalogue/presentation/catalogue-page/catalogue-page.component').then((module) => module.CataloguePageComponent);
 
 export const routes: Routes = [
+  { path: 'admin/login', loadComponent: () => import('./features/admin/presentation/admin-login.component').then((module) => module.AdminLoginComponent), title: 'Staff Sign-in | Woodview Butchery' },
+  { path: 'admin', canActivateChild: [adminGuard], loadComponent: () => import('./features/admin/presentation/admin-layout.component').then((module) => module.AdminLayoutComponent), children: [
+    { path: '', pathMatch: 'full', redirectTo: 'orders' },
+    { path: 'orders', loadComponent: () => import('./features/admin/presentation/orders-dashboard.component').then((module) => module.OrdersDashboardComponent), title: 'Orders | Woodview Admin' },
+    { path: 'orders/new', loadComponent: () => import('./features/admin/presentation/admin-order-editor.component').then((module) => module.AdminOrderEditorComponent) },
+    { path: 'orders/:id/edit', loadComponent: () => import('./features/admin/presentation/admin-order-editor.component').then((module) => module.AdminOrderEditorComponent) },
+  ] },
   {
     path: '',
     loadComponent: () => import('./features/catalogue/presentation/storefront-layout/storefront-layout.component').then((module) => module.StorefrontLayoutComponent),
