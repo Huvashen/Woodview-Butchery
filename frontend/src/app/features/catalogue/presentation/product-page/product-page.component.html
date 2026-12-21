@@ -11,8 +11,58 @@
           <span class="text-3xl font-black text-brand-700">{{ formatRand(price()) }}</span><span class="text-stone-500">/ {{ selected.unit }}</span>
           @if (price() < selected.price_cents) { <s class="text-sm text-stone-500">{{ formatRand(selected.price_cents) }}</s> }
         </div>
-        <p class="mt-5 rounded-lg bg-stone-100 px-4 py-3 text-sm font-semibold" [class.text-brand-700]="!isProductOrderable(selected)">{{ isProductOrderable(selected) ? 'Available for collection' : 'Currently unavailable' }}</p>
-        @if (selected.cooking_allowed) { <p class="mt-3 text-sm text-stone-600">Available raw or braaied.</p> }
+        @if (isProductOrderable(selected)) {
+          <div class="mt-6 space-y-6">
+            <fieldset>
+              <legend class="mb-2 font-bold">{{ selected.unit === 'kg' ? 'Choose your weight' : 'Choose quantity' }}</legend>
+              <div class="flex flex-wrap gap-2">
+                @for (preset of selected.quantity_presets; track preset) {
+                  <button type="button" (click)="quantity.set(preset)" [attr.aria-pressed]="quantity() === preset" [class.bg-brand-700]="quantity() === preset" [class.text-white]="quantity() === preset" class="rounded-xl border border-stone-300 px-4 py-3 text-sm font-semibold">{{ formattingQuantity(preset, selected.unit) }}</button>
+                }
+              </div>
+              @if (selected.custom_quantity) {
+                <label class="mt-3 block text-sm font-medium">Custom {{ selected.unit === 'kg' ? 'weight (g)' : 'quantity' }}
+                  <input type="number" [min]="selected.min_quantity" [max]="selected.max_quantity" [step]="selected.quantity_increment" [ngModel]="quantity()" (ngModelChange)="quantity.set($event)" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3" />
+                </label>
+                <p class="mt-1 text-xs text-stone-500">{{ formattingQuantity(selected.min_quantity, selected.unit) }} – {{ formattingQuantity(selected.max_quantity, selected.unit) }}, increments of {{ formattingQuantity(selected.quantity_increment, selected.unit) }}.</p>
+              }
+            </fieldset>
+            @if (selected.cooking_allowed && store.settings()?.cooking_enabled) {
+              <fieldset>
+                <legend class="mb-2 font-bold">Preparation</legend>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" (click)="choosePreparation('raw')" [attr.aria-pressed]="preparation() === 'raw'" [class.bg-brand-700]="preparation() === 'raw'" [class.text-white]="preparation() === 'raw'" class="rounded-xl border border-stone-300 px-4 py-3 font-semibold">Raw</button>
+                  <button type="button" (click)="choosePreparation('braaied')" [attr.aria-pressed]="preparation() === 'braaied'" [class.bg-brand-700]="preparation() === 'braaied'" [class.text-white]="preparation() === 'braaied'" class="rounded-xl border border-stone-300 px-4 py-3 font-semibold">Braaied</button>
+                </div>
+              </fieldset>
+            }
+            @for (group of optionGroups(); track group.id) {
+              <label class="block font-semibold">{{ group.label }}
+                <select [ngModel]="optionValue(group.id)" (ngModelChange)="selectOption(group.id, $event)" class="mt-1 block w-full rounded-xl border border-stone-300 bg-white px-4 py-3 font-normal">
+                  <option value="">No preference</option>
+                  @for (choice of group.choices; track choice.id) { <option [value]="choice.id">{{ choice.label }}{{ choice.price_cents ? ' (+' + formatRand(choice.price_cents) + ')' : '' }}</option> }
+                </select>
+              </label>
+            }
+            <label class="block font-semibold">Special instructions <span class="text-sm font-normal text-stone-500">(optional)</span>
+              <textarea rows="2" maxlength="500" [ngModel]="instructions()" (ngModelChange)="instructions.set($event)" placeholder="Any preparation requests?" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3 font-normal"></textarea>
+            </label>
+            @if (estimate(); as quote) {
+              <dl class="space-y-2 border-t border-stone-200 pt-4 text-sm">
+                <div class="flex justify-between"><dt>Product</dt><dd>{{ formatRand(quote.baseCents) }}</dd></div>
+                @if (quote.optionsCents > 0) { <div class="flex justify-between"><dt>Extras</dt><dd>{{ formatRand(quote.optionsCents) }}</dd></div> }
+                @if (preparation() === 'braaied') {
+                  <div class="flex justify-between"><dt>Cooking charge</dt><dd>{{ store.settings()?.cooking_method === 'order' ? formatRand(store.settings()?.cooking_fee_cents ?? 0) + ' per order' : formatRand(quote.cookingCents) }}</dd></div>
+                }
+                <div class="flex justify-between text-lg font-extrabold"><dt>Estimated item total</dt><dd>{{ formatRand(quote.subtotalCents) }}</dd></div>
+              </dl>
+            }
+            @if (errors().length > 0) { <p role="alert" class="rounded-xl bg-amber-100 p-3 text-sm text-amber-900">{{ errors()[0] }}</p> }
+            <button type="button" [disabled]="errors().length > 0" (click)="addToBasket()" class="w-full rounded-xl bg-brand-700 px-6 py-4 font-bold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50">{{ editingId() ? 'Update basket' : 'Add to basket' }}</button>
+          </div>
+        } @else {
+          <p class="mt-5 rounded-lg bg-stone-100 px-4 py-3 text-sm font-semibold text-brand-700">Currently unavailable</p>
+        }
       </div>
     </div>
   } @else { <p class="mt-8 rounded-2xl border border-stone-200 bg-white p-6" role="alert">{{ store.error() || 'This product is not available.' }}</p> }

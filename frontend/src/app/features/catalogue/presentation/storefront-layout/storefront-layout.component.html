@@ -9,7 +9,10 @@
         <a [routerLink]="item.path" routerLinkActive="text-brand-700 font-bold" [routerLinkActiveOptions]="{ exact: true }" class="text-sm font-medium text-stone-700 hover:text-brand-700">{{ item.text }}</a>
       }
     </nav>
-    <a routerLink="/fresh-meat" class="rounded-xl bg-brand-700 px-4 py-3 text-sm font-bold text-white hover:bg-brand-800 sm:px-6">Order now</a>
+    <div class="flex shrink-0 items-center gap-2">
+      <a routerLink="/fresh-meat" class="hidden rounded-xl border border-brand-700 px-4 py-3 text-sm font-bold text-brand-700 hover:bg-brand-50 sm:block">Order now</a>
+      <a routerLink="/basket" class="rounded-xl bg-brand-700 px-4 py-3 text-sm font-bold text-white hover:bg-brand-800" [attr.aria-label]="'Basket, ' + basket.count() + ' items'">Basket ({{ basket.count() }})</a>
+    </div>
   </div>
   <nav class="flex gap-4 overflow-x-auto border-t border-stone-100 px-4 lg:hidden" aria-label="Main navigation">
     @for (item of navigation; track item.path) {
