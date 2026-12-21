@@ -9,6 +9,8 @@ import { ORDER_REPOSITORY } from './features/orders/domain/order.repository';
 import { SupabaseOrderRepository } from './features/orders/data-access/supabase-order.repository';
 import { ADMIN_ORDERS_REPOSITORY } from './features/admin/domain/admin-orders.repository';
 import { SupabaseAdminOrdersRepository } from './features/admin/data-access/supabase-admin-orders.repository';
+import { ADMIN_CATALOGUE_REPOSITORY } from './features/admin/domain/admin-catalogue.repository';
+import { SupabaseAdminCatalogueRepository } from './features/admin/data-access/supabase-admin-catalogue.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,5 +20,6 @@ export const appConfig: ApplicationConfig = {
     { provide: SETTINGS_REPOSITORY, useExisting: SupabaseSettingsRepository },
     { provide: ORDER_REPOSITORY, useExisting: SupabaseOrderRepository },
     { provide: ADMIN_ORDERS_REPOSITORY, useExisting: SupabaseAdminOrdersRepository },
+    { provide: ADMIN_CATALOGUE_REPOSITORY, useExisting: SupabaseAdminCatalogueRepository },
   ]
 };

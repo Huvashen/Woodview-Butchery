@@ -18,6 +18,7 @@ export interface ProductOption {
 
 export interface Product {
   id: string;
+  version?: number;
   slug: string;
   name: string;
   description: string;
