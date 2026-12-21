@@ -1,0 +1,4 @@
+{
+  "supabaseUrl": "http://127.0.0.1:54321",
+  "supabasePublishableKey": "YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY"
+}

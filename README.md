@@ -12,6 +12,19 @@ npm start
 
 Open http://localhost:4200. Run `npm run build` and `npm test -- --watch=false` before integrating feature changes.
 
+## Backend configuration
+
+Run `supabase start` from the repository root with the Supabase CLI and a running Docker engine. Migrations and the representative POC catalogue are applied automatically on the first start. Copy `frontend/public/config.example.json` to `frontend/public/config.json` and fill in the Supabase API URL and public publishable/anon key from the CLI output or project settings. Keep server credentials in the backend environment.
+
+Create an admin user in Supabase Auth, then grant that user admin access using the SQL editor:
+
+```sql
+insert into public.admin_users (user_id)
+values ('YOUR_AUTH_USER_UUID');
+```
+
+Database migration tests are available with `npm ci` and `npm test` in the `supabase` directory.
+
 ## Architecture
 
 - `frontend/src/app/core` contains shared infrastructure, application-wide services and guards.
