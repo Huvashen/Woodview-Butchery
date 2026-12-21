@@ -1,0 +1,32 @@
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
+  <a routerLink="/basket" class="font-semibold text-brand-700 hover:underline">← Back to basket</a>
+  <p class="mt-4 text-xs font-bold uppercase tracking-wider text-brand-700">Step 2 of 2</p>
+  <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Confirm your collection</h1>
+  @if (basket.quote(); as quote) {
+    @if (basket.count() > 0) {
+      <div class="mt-6 grid gap-6 lg:grid-cols-[1.65fr_1fr]">
+        <form (ngSubmit)="submit()" class="space-y-6 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-bold">Your details</h2>
+          <label class="block font-semibold">Customer name <input name="name" type="text" required maxlength="120" autocomplete="name" [ngModel]="name()" (ngModelChange)="name.set($event)" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3 font-normal" /></label>
+          <label class="block font-semibold">Cellphone number <input name="phone" type="tel" required autocomplete="tel" [ngModel]="phone()" (ngModelChange)="phone.set($event)" placeholder="082 123 4567" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3 font-normal" /></label>
+          <fieldset class="space-y-3">
+            <legend class="text-xl font-bold">Collection time</legend>
+            @if (loading()) { <p role="status">Loading collection times…</p> }
+            @else if (slots().length === 0) { <p class="text-sm text-amber-800">No collection times are currently available.</p><button type="button" (click)="loadTimes()" class="font-semibold text-brand-700 underline">Refresh times</button> }
+            @else {
+              <label class="flex gap-3 rounded-xl border border-stone-300 p-4"><input type="radio" name="collection" [checked]="collectionAsap()" (change)="collectionAsap.set(true)" /><span><span class="block font-bold">As soon as possible</span><span class="text-sm text-stone-600">Earliest available: {{ formatCollectionTime(slots()[0]) }}</span></span></label>
+              <label class="flex gap-3 rounded-xl border border-stone-300 p-4"><input type="radio" name="collection" [checked]="!collectionAsap()" (change)="collectionAsap.set(false)" /><span class="font-bold">Schedule a time</span></label>
+              @if (!collectionAsap()) { <label class="block font-semibold">Available time<select name="slot" [ngModel]="selectedSlot()" (ngModelChange)="selectedSlot.set($event)" class="mt-1 block w-full rounded-xl border border-stone-300 bg-white p-3 font-normal">@for (slot of slots(); track slot) { <option [value]="slot">{{ formatCollectionTime(slot) }}</option> }</select></label> }
+            }
+          </fieldset>
+          <label class="block font-semibold">Special instructions <span class="text-sm font-normal text-stone-500">(optional)</span><textarea name="instructions" maxlength="1000" rows="3" [ngModel]="instructions()" (ngModelChange)="instructions.set($event)" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3 font-normal"></textarea></label>
+          <div class="rounded-xl bg-stone-100 p-4 text-sm"><strong>Pay at collection</strong><p class="mt-1 text-stone-600">Your final total will be confirmed in store.</p></div>
+          @if (store.preview()) { <p class="rounded-xl bg-amber-100 p-4 text-sm text-amber-900">This is a sample catalogue preview. Live order submission becomes available after the store connection is configured.</p> }
+          @if (error()) { <p role="alert" class="rounded-xl bg-red-50 p-4 text-sm text-red-800">{{ error() }}</p> }
+          <button type="submit" [disabled]="!valid() || submitting() || store.preview()" class="w-full rounded-xl bg-brand-700 p-4 font-bold text-white disabled:opacity-50">{{ submitting() ? 'Placing order…' : 'Place order' }}</button>
+        </form>
+        <aside class="h-fit rounded-2xl border border-stone-200 bg-white p-6"><wb-basket-summary [quote]="quote" /></aside>
+      </div>
+    } @else { <p class="mt-6">Your basket is empty. <a routerLink="/" class="font-bold text-brand-700 underline">Browse the menu</a>.</p> }
+  } @else { <p class="mt-6" role="status">{{ store.error() || 'Loading your order…' }}</p> }
+</section>

@@ -24,6 +24,7 @@ export interface OrderRequest {
   collection_asap: boolean;
   instructions: string;
   items: OrderLineRequest[];
+  expected_total_cents: number;
 }
 
 export interface OrderOptionSnapshot extends SelectedOption {
@@ -79,3 +80,5 @@ export interface OrderEvent {
   details: Record<string, unknown>;
   created_at: string;
 }
+
+export type OrderReceipt = Pick<Order, 'reference' | 'tracking_token' | 'status' | 'collection_at' | 'collection_asap' | 'estimated_total_cents' | 'cooking_fee_cents' | 'discount_cents' | 'created_at' | 'updated_at' | 'order_items'>;

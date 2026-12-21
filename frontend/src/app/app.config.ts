@@ -5,6 +5,8 @@ import { CATALOGUE_REPOSITORY } from './features/catalogue/domain/catalogue.repo
 import { SupabaseCatalogueRepository } from './features/catalogue/data-access/supabase-catalogue.repository';
 import { SETTINGS_REPOSITORY } from './features/settings/domain/settings.repository';
 import { SupabaseSettingsRepository } from './features/settings/data-access/supabase-settings.repository';
+import { ORDER_REPOSITORY } from './features/orders/domain/order.repository';
+import { SupabaseOrderRepository } from './features/orders/data-access/supabase-order.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,5 +14,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     { provide: CATALOGUE_REPOSITORY, useExisting: SupabaseCatalogueRepository },
     { provide: SETTINGS_REPOSITORY, useExisting: SupabaseSettingsRepository },
+    { provide: ORDER_REPOSITORY, useExisting: SupabaseOrderRepository },
   ]
 };
