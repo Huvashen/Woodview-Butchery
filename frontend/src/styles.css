@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #faf5ef;
+  --color-brand-700: #a33128;
+  --color-brand-800: #84271f;
+  --color-brand-900: #3e1d18;
+  --color-cream: #fffaf4;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: #281e1b;
+  font-family: var(--font-sans);
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-700);
+  outline-offset: 3px;
+}
