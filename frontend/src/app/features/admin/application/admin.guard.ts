@@ -7,6 +7,8 @@ export const adminGuard: CanActivateChildFn = async () => {
   const router = inject(Router);
   try {
     if (await auth.isAuthorized()) return true;
-  } catch { /* An unavailable connection also requires sign-in. */ }
+  } catch {
+    /* An unavailable connection also requires sign-in. */
+  }
   return router.createUrlTree(['/admin/login']);
 };

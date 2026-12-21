@@ -10,4 +10,6 @@ export interface AdminCatalogueRepository {
   setAvailability(product: Product, available: boolean): Promise<void>;
 }
 
-export const ADMIN_CATALOGUE_REPOSITORY = new InjectionToken<AdminCatalogueRepository>('Admin catalogue repository');
+export const ADMIN_CATALOGUE_REPOSITORY = new InjectionToken<AdminCatalogueRepository>(
+  'Admin catalogue repository',
+);

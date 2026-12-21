@@ -14,21 +14,34 @@ export class SupabaseAdminCatalogueRepository implements AdminCatalogueRepositor
   }
   async getProduct(id: string): Promise<Product> {
     const client = await this.connection.getClient();
-    const { data, error } = await client.from('products').select('*').eq('id',id).single();
+    const { data, error } = await client.from('products').select('*').eq('id', id).single();
     if (error) throw new Error(error.message);
     return data as Product;
   }
   async saveProduct(draft: ProductDraft, id?: string, version?: number): Promise<Product> {
     const client = await this.connection.getClient();
-    const query = id ? client.from('products').update(draft).eq('id',id).eq('version',version ?? 0) : client.from('products').insert(draft);
+    const query = id
+      ? client
+          .from('products')
+          .update(draft)
+          .eq('id', id)
+          .eq('version', version ?? 0)
+      : client.from('products').insert(draft);
     const { data, error } = await query.select().maybeSingle();
     if (error) throw new Error(error.message);
-    if (!data) throw new Error('This product changed while you were editing it. Refresh and try again.');
+    if (!data)
+      throw new Error('This product changed while you were editing it. Refresh and try again.');
     return data as Product;
   }
   async setAvailability(product: Product, available: boolean): Promise<void> {
     const client = await this.connection.getClient();
-    const { data, error } = await client.from('products').update({ available }).eq('id',product.id).eq('version',product.version ?? 0).select('id').maybeSingle();
+    const { data, error } = await client
+      .from('products')
+      .update({ available })
+      .eq('id', product.id)
+      .eq('version', product.version ?? 0)
+      .select('id')
+      .maybeSingle();
     if (error) throw new Error(error.message);
     if (!data) throw new Error('This product has changed. Refresh and try again.');
   }
