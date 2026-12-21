@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CatalogueStore } from '../../application/catalogue.store';
+import { BasketStore } from '../../../basket/application/basket.store';
 
 @Component({
   selector: 'wb-storefront-layout',
@@ -10,6 +11,7 @@ import { CatalogueStore } from '../../application/catalogue.store';
 })
 export class StorefrontLayoutComponent implements OnInit {
   protected readonly store = inject(CatalogueStore);
+  protected readonly basket = inject(BasketStore);
   protected readonly navigation = [
     { path: '/', text: 'Home' },
     { path: '/fresh-meat', text: 'Fresh meat' },

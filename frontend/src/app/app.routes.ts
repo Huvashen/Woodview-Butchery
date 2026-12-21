@@ -13,6 +13,7 @@ export const routes: Routes = [
       { path: 'braai-packs', loadComponent: cataloguePage, data: { section: 'braai-packs' }, title: 'Braai Packs | Woodview Butchery' },
       { path: 'specials', loadComponent: cataloguePage, data: { section: 'specials' }, title: 'Specials | Woodview Butchery' },
       { path: 'product/:slug', loadComponent: () => import('./features/catalogue/presentation/product-page/product-page.component').then((module) => module.ProductPageComponent) },
+      { path: 'basket', loadComponent: () => import('./features/basket/presentation/basket-page/basket-page.component').then((module) => module.BasketPageComponent), title: 'Basket | Woodview Butchery' },
       { path: 'contact', loadComponent: () => import('./features/catalogue/presentation/contact-page/contact-page.component').then((module) => module.ContactPageComponent), title: 'Contact | Woodview Butchery' },
     ],
   },
