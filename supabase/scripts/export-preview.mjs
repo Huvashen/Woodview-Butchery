@@ -3,9 +3,10 @@ import { PGlite } from '@electric-sql/pglite';
 
 const database = new PGlite();
 try {
-  await database.exec(`create role anon; create role authenticated; create schema auth;
+  await database.exec(`create role anon; create role authenticated; create role service_role bypassrls; create schema auth;
     create table auth.users (id uuid primary key);
-    create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;`);
+    create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
+    create function auth.role() returns text language sql stable as $$ select null::text $$;`);
   const migrations = new URL('../migrations/', import.meta.url);
   for (const filename of (await readdir(migrations)).filter((entry) => entry.endsWith('.sql')).sort()) {
     await database.exec(await readFile(new URL(filename, migrations), 'utf8'));

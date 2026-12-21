@@ -20,6 +20,7 @@
             }
           </fieldset>
           <label class="block font-semibold">Special instructions <span class="text-sm font-normal text-stone-500">(optional)</span><textarea name="instructions" maxlength="1000" rows="3" [ngModel]="instructions()" (ngModelChange)="instructions.set($event)" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3 font-normal"></textarea></label>
+          @if (store.settings()?.whatsapp) { <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="whatsappOptIn" [ngModel]="whatsappOptIn()" (ngModelChange)="whatsappOptIn.set($event)" class="mt-1" /><span>Send order status updates to my cellphone via WhatsApp. I can reply STOP to opt out.</span></label> }
           <div class="rounded-xl bg-stone-100 p-4 text-sm"><strong>Pay at collection</strong><p class="mt-1 text-stone-600">Your final total will be confirmed in store.</p></div>
           @if (store.preview()) { <p class="rounded-xl bg-amber-100 p-4 text-sm text-amber-900">This is a sample catalogue preview. Live order submission becomes available after the store connection is configured.</p> }
           @if (error()) { <p role="alert" class="rounded-xl bg-red-50 p-4 text-sm text-red-800">{{ error() }}</p> }

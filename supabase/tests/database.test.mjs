@@ -12,10 +12,13 @@ before(async () => {
   await database.exec(`
     create role anon;
     create role authenticated;
+    create role service_role bypassrls;
     create schema auth;
     create table auth.users (id uuid primary key);
     create function auth.uid() returns uuid language sql stable as
       $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+    create function auth.role() returns text language sql stable as
+      $$ select nullif(current_setting('request.jwt.claim.role', true), '') $$;
     grant usage on schema auth to anon, authenticated;
     insert into auth.users (id) values ('${adminId}'), ('${customerId}');
   `);
@@ -154,5 +157,32 @@ describe('store configuration', () => {
       await assert.rejects(database.query('select public.save_promotion($1::jsonb,$2,0)',[JSON.stringify(draft),id]),/promotion has changed/);
       await assert.rejects(database.query("update public.store_settings set collection_hours='[{\"day\":0,\"opens\":\"00:00\",\"closes\":\"23:00\",\"enabled\":true}]'"),/Collection hours must fall within trading hours/);
     } finally { await database.exec("reset role; select set_config('request.jwt.claim.sub','',false); delete from public.promotions where name='Test promotion';"); }
+  });
+});
+
+describe('WhatsApp notification outbox', () => {
+  it('queues only opted-in customer notifications and deduplicates retried submissions', async () => {
+    const burger=(await database.query("select id from public.products where slug='beef-burger'")).rows[0];
+    const request={submission_id:'40000000-0000-4000-8000-000000000001',customer_name:'Test Customer',cellphone:'0821234567',collection_asap:true,items:[{product_id:burger.id,quantity:1,preparation:'meal',options:[],instructions:''}],expected_total_cents:5200,whatsapp_opt_in:true};
+    await database.exec('set role anon');
+    try{
+      await database.query('select public.place_order($1::jsonb)',[JSON.stringify(request)]);
+      await database.query('select public.place_order($1::jsonb)',[JSON.stringify(request)]);
+      await database.query('select public.place_order($1::jsonb)',[JSON.stringify({...request,submission_id:'40000000-0000-4000-8000-000000000002',whatsapp_opt_in:false})]);
+      await assert.rejects(database.query('select * from public.notification_outbox'),/permission denied/);
+      await assert.rejects(database.query('select public.claim_order_notifications(10)'),/permission denied/);
+    }finally{await database.exec('reset role');}
+    const count=(await database.query("select count(*)::integer as count from public.notification_outbox where audience='customer'")).rows[0].count;
+    assert.equal(count,1);
+    await database.exec("set role service_role; select set_config('request.jwt.claim.role','service_role',false);");
+    try{
+      const jobs=await database.query('select * from public.claim_order_notifications(10)');
+      assert.equal(jobs.rows.length,1);assert.equal(jobs.rows[0].status,'sending');
+      assert.equal((await database.query('select * from public.claim_order_notifications(10)')).rows.length,0);
+      const native=(await database.query("select public.place_order($1::jsonb,'whatsapp') as receipt",[JSON.stringify({...request,submission_id:'40000000-0000-4000-8000-000000000003',whatsapp_opt_in:false})])).rows[0].receipt;
+      assert.equal(native.status,'new');
+      await database.query('select public.opt_out_whatsapp($1)',['27821234567']);
+    }finally{await database.exec("reset role; select set_config('request.jwt.claim.role','',false);");}
+    assert.equal((await database.query('select count(*)::int as count from public.orders where whatsapp_opt_in')).rows[0].count,0);
   });
 });

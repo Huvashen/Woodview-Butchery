@@ -9,13 +9,13 @@ export class SupabaseAdminOrdersRepository implements AdminOrdersRepository {
 
   async list(): Promise<AdminOrder[]> {
     const client = await this.connection.getClient();
-    const { data, error } = await client.from('orders').select('*, order_items(*), order_events(*)').order('collection_at');
+    const { data, error } = await client.from('orders').select('*, order_items(*), order_events(*), notification_outbox(id,audience,event_key,status,last_error)').order('collection_at');
     if (error) throw new Error(error.message);
     return data as AdminOrder[];
   }
   async get(id: string): Promise<AdminOrder> {
     const client = await this.connection.getClient();
-    const { data, error } = await client.from('orders').select('*, order_items(*), order_events(*)').eq('id', id).single();
+    const { data, error } = await client.from('orders').select('*, order_items(*), order_events(*), notification_outbox(id,audience,event_key,status,last_error)').eq('id', id).single();
     if (error) throw new Error(error.message);
     return data as AdminOrder;
   }

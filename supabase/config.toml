@@ -27,3 +27,9 @@ enabled = true
 [studio]
 enabled = true
 port = 54323
+
+[functions.whatsapp-webhook]
+verify_jwt = false
+
+[functions.whatsapp-notifications]
+verify_jwt = false
