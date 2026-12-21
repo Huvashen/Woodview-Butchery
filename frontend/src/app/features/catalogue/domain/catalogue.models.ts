@@ -50,6 +50,7 @@ export interface PromotionProduct {
 
 export interface Promotion {
   id: string;
+  version?: number;
   name: string;
   kind: PromotionKind;
   value: number;

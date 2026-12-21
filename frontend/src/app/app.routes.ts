@@ -13,6 +13,8 @@ export const routes: Routes = [
     { path: 'products', loadComponent: () => import('./features/admin/presentation/products-page.component').then((module) => module.ProductsPageComponent), title: 'Products | Woodview Admin' },
     { path: 'products/new', loadComponent: () => import('./features/admin/presentation/product-editor.component').then((module) => module.ProductEditorComponent) },
     { path: 'products/:id/edit', loadComponent: () => import('./features/admin/presentation/product-editor.component').then((module) => module.ProductEditorComponent) },
+    { path: 'specials', loadComponent: () => import('./features/admin/presentation/specials-page.component').then((module) => module.SpecialsPageComponent), title:'Specials | Woodview Admin' },
+    { path: 'settings', loadComponent: () => import('./features/admin/presentation/settings-page.component').then((module) => module.SettingsPageComponent), title:'Settings | Woodview Admin' },
   ] },
   {
     path: '',

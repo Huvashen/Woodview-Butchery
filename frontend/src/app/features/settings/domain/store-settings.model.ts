@@ -9,6 +9,9 @@ export interface TradingHours {
 
 export interface StoreSettings {
   id: 1;
+  version?: number;
+  logo_url?: string | null;
+  collection_hours?: TradingHours[] | null;
   name: string;
   address: string;
   phone: string;
