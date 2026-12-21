@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 supabase/.temp/
+frontend/public/config.json
 
 # Local requirements document
 Woodview Butchery - POC PRD.md
