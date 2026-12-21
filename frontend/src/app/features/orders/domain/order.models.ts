@@ -25,6 +25,7 @@ export interface OrderRequest {
   instructions: string;
   items: OrderLineRequest[];
   expected_total_cents: number;
+  whatsapp_opt_in?: boolean;
 }
 
 export interface OrderOptionSnapshot extends SelectedOption {

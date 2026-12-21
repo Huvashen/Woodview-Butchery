@@ -37,6 +37,7 @@
       <p class="font-bold">Visit us</p>
       <p class="mt-2 text-sm text-stone-200">{{ store.settings()?.address || 'Phoenix, KwaZulu-Natal' }}</p>
       <a routerLink="/contact" class="mt-3 inline-block text-sm font-semibold underline underline-offset-4">Store information</a>
+      @if (store.settings()?.whatsapp; as whatsapp) { <a [href]="'https://wa.me/'+whatsapp+'?text=MENU'" target="_blank" rel="noopener noreferrer" class="mt-3 block text-sm font-semibold underline underline-offset-4">Order on WhatsApp</a> }
     </div>
     <div>
       <p class="font-bold">Quick links</p>

@@ -23,6 +23,7 @@ export class CheckoutPageComponent implements OnInit {
   protected readonly name = signal('');
   protected readonly phone = signal('');
   protected readonly instructions = signal('');
+  protected readonly whatsappOptIn = signal(false);
   protected readonly collectionAsap = signal(true);
   protected readonly selectedSlot = signal('');
   protected readonly slots = signal<string[]>([]);
@@ -58,7 +59,7 @@ export class CheckoutPageComponent implements OnInit {
     try {
       const request: Omit<OrderRequest, 'submission_id'> = {
         customer_name: this.name().trim(), cellphone: this.phone().trim(), collection_at: this.collectionAsap() ? null : this.selectedSlot(),
-        collection_asap: this.collectionAsap(), instructions: this.instructions().trim(), items: this.basket.getRequests(), expected_total_cents: quote.totalCents,
+        collection_asap: this.collectionAsap(), instructions: this.instructions().trim(), items: this.basket.getRequests(), expected_total_cents: quote.totalCents, whatsapp_opt_in: this.whatsappOptIn(),
       };
       const submissionId = await this.submissionId(request);
       const receipt = await this.repository.placeOrder({ ...request, submission_id: submissionId });

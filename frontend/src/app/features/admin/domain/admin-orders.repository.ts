@@ -4,6 +4,7 @@ import { Order, OrderEvent, OrderLineRequest, OrderRequest, OrderReceipt, OrderS
 export interface AdminOrder extends Order {
   order_events: OrderEvent[];
   stock_committed: boolean;
+  notification_outbox: Array<{ id:string; audience:'customer'|'staff'; event_key:string; status:string; last_error:string|null }>;
 }
 
 export interface AdminOrdersRepository {
