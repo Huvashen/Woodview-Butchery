@@ -1,0 +1,509 @@
+{
+  "products": [
+    {
+      "id": "e4020c75-e149-404e-b433-0f5015d9f866",
+      "slug": "beef-burger",
+      "name": "Beef Burger",
+      "description": "Grilled beef patty on a soft bun.",
+      "image_url": null,
+      "category": "cooked-meals",
+      "unit": "item",
+      "price_cents": 6000,
+      "quantity_presets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_quantity": 1,
+      "max_quantity": 20,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": false,
+      "cooking_fee_cents": 0,
+      "cooking_minutes": 15,
+      "options": [
+        {
+          "id": "extras",
+          "label": "Extra",
+          "choices": [
+            {
+              "id": "cheese",
+              "label": "Cheese",
+              "price_cents": 800
+            },
+            {
+              "id": "chips",
+              "label": "Chips",
+              "price_cents": 2000
+            }
+          ],
+          "preparations": [
+            "meal"
+          ]
+        }
+      ],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "060f09d6-749c-495d-b078-97265d53be8c",
+      "slug": "beef-mince",
+      "name": "Beef Mince",
+      "description": "Freshly prepared quality beef mince.",
+      "image_url": null,
+      "category": "fresh-meat",
+      "unit": "kg",
+      "price_cents": 9500,
+      "quantity_presets": [
+        250,
+        500,
+        1000
+      ],
+      "min_quantity": 250,
+      "max_quantity": 3000,
+      "quantity_increment": 250,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": false,
+      "cooking_fee_cents": 0,
+      "cooking_minutes": 0,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "ddf363ff-1c16-4ef4-88c9-1e4a4858a7cf",
+      "slug": "beef-steak",
+      "name": "Beef Steak",
+      "description": "Juicy steak, perfect for the grill.",
+      "image_url": null,
+      "category": "fresh-meat",
+      "unit": "kg",
+      "price_cents": 14500,
+      "quantity_presets": [
+        250,
+        500,
+        1000
+      ],
+      "min_quantity": 250,
+      "max_quantity": 5000,
+      "quantity_increment": 250,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": true,
+      "cooking_fee_cents": 2000,
+      "cooking_minutes": 20,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "85158ab6-2678-492f-95dd-a1e396304567",
+      "slug": "boerewors",
+      "name": "Boerewors",
+      "description": "Traditional seasoned boerewors.",
+      "image_url": null,
+      "category": "fresh-meat",
+      "unit": "kg",
+      "price_cents": 10000,
+      "quantity_presets": [
+        250,
+        500,
+        1000,
+        2000
+      ],
+      "min_quantity": 250,
+      "max_quantity": 5000,
+      "quantity_increment": 250,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": true,
+      "cooking_fee_cents": 1500,
+      "cooking_minutes": 20,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "621ec9ef-1444-4461-bdf8-a586352e48ce",
+      "slug": "chicken-chips",
+      "name": "Chicken & Chips",
+      "description": "Grilled chicken served with golden chips.",
+      "image_url": null,
+      "category": "cooked-meals",
+      "unit": "item",
+      "price_cents": 7500,
+      "quantity_presets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_quantity": 1,
+      "max_quantity": 20,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": false,
+      "cooking_fee_cents": 0,
+      "cooking_minutes": 25,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "9282b8a8-9107-4906-8baf-91d1c8dd6ea1",
+      "slug": "chicken-burger",
+      "name": "Chicken Burger",
+      "description": "Grilled chicken burger with fresh salad.",
+      "image_url": null,
+      "category": "cooked-meals",
+      "unit": "item",
+      "price_cents": 5500,
+      "quantity_presets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_quantity": 1,
+      "max_quantity": 20,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": false,
+      "cooking_fee_cents": 0,
+      "cooking_minutes": 15,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "eb324cf7-a7f7-45e1-8041-02c184d044ce",
+      "slug": "chicken-pieces",
+      "name": "Chicken Pieces",
+      "description": "Fresh, versatile chicken portions.",
+      "image_url": null,
+      "category": "fresh-meat",
+      "unit": "kg",
+      "price_cents": 7200,
+      "quantity_presets": [
+        500,
+        1000,
+        2000
+      ],
+      "min_quantity": 500,
+      "max_quantity": 5000,
+      "quantity_increment": 250,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": true,
+      "cooking_fee_cents": 1500,
+      "cooking_minutes": 30,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "a911240e-232a-4306-bc95-302caab3539b",
+      "slug": "family-braai-pack",
+      "name": "Family Braai Pack",
+      "description": "A selection of chops, chicken and wors for the family.",
+      "image_url": null,
+      "category": "braai-packs",
+      "unit": "pack",
+      "price_cents": 28000,
+      "quantity_presets": [
+        1,
+        2,
+        3
+      ],
+      "min_quantity": 1,
+      "max_quantity": 10,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": true,
+      "cooking_fee_cents": 3000,
+      "cooking_minutes": 40,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "fda98df4-8d13-4322-a6b6-db7e009c211a",
+      "slug": "lamb-chops",
+      "name": "Lamb Chops",
+      "description": "Tender lamb chops, cut fresh to order.",
+      "image_url": null,
+      "category": "fresh-meat",
+      "unit": "kg",
+      "price_cents": 15000,
+      "quantity_presets": [
+        250,
+        500,
+        1000,
+        2000
+      ],
+      "min_quantity": 250,
+      "max_quantity": 5000,
+      "quantity_increment": 250,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": true,
+      "cooking_fee_cents": 2000,
+      "cooking_minutes": 25,
+      "options": [
+        {
+          "id": "cut",
+          "label": "Cut",
+          "choices": [
+            {
+              "id": "standard",
+              "label": "Standard cut",
+              "price_cents": 0
+            },
+            {
+              "id": "thick",
+              "label": "Thick cut",
+              "price_cents": 0
+            }
+          ],
+          "preparations": [
+            "raw",
+            "braaied"
+          ]
+        },
+        {
+          "id": "marinade",
+          "label": "Marinade",
+          "choices": [
+            {
+              "id": "bbq",
+              "label": "BBQ",
+              "price_cents": 0
+            },
+            {
+              "id": "peri",
+              "label": "Peri-peri",
+              "price_cents": 0
+            }
+          ],
+          "preparations": [
+            "braaied"
+          ]
+        }
+      ],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "73227354-2231-43b8-b4ca-bcdfc4d5fc22",
+      "slug": "steak-roll",
+      "name": "Steak Roll",
+      "description": "Grilled steak in a soft roll.",
+      "image_url": null,
+      "category": "cooked-meals",
+      "unit": "item",
+      "price_cents": 6800,
+      "quantity_presets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_quantity": 1,
+      "max_quantity": 20,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": false,
+      "cooking_fee_cents": 0,
+      "cooking_minutes": 15,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "b7fadeec-351c-4878-b296-af2cf5e71656",
+      "slug": "weekend-braai-pack",
+      "name": "Weekend Braai Pack",
+      "description": "A mixed meat pack for sharing.",
+      "image_url": null,
+      "category": "braai-packs",
+      "unit": "pack",
+      "price_cents": 18500,
+      "quantity_presets": [
+        1,
+        2,
+        3
+      ],
+      "min_quantity": 1,
+      "max_quantity": 10,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": true,
+      "cooking_fee_cents": 2500,
+      "cooking_minutes": 35,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    },
+    {
+      "id": "53e57814-a5f4-4ef0-b772-730ebd7e080c",
+      "slug": "wors-roll",
+      "name": "Wors Roll",
+      "description": "Grilled boerewors on a fresh roll.",
+      "image_url": null,
+      "category": "cooked-meals",
+      "unit": "item",
+      "price_cents": 3500,
+      "quantity_presets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "min_quantity": 1,
+      "max_quantity": 20,
+      "quantity_increment": 1,
+      "custom_quantity": true,
+      "active": true,
+      "available": true,
+      "track_stock": false,
+      "stock_quantity": null,
+      "cooking_allowed": false,
+      "cooking_fee_cents": 0,
+      "cooking_minutes": 15,
+      "options": [],
+      "created_at": "2026-12-21T09:05:28.059Z"
+    }
+  ],
+  "promotions": [
+    {
+      "id": "8ce81357-1646-4af7-bba4-8b7b27fec0e9",
+      "name": "Braai Pack Special",
+      "kind": "percentage",
+      "value": 10,
+      "starts_at": "2026-12-20T09:05:28.059Z",
+      "ends_at": "2027-01-04T09:05:28.059Z",
+      "enabled": true,
+      "promotion_products": [
+        {
+          "quantity": 1,
+          "product_id": "a911240e-232a-4306-bc95-302caab3539b"
+        }
+      ]
+    },
+    {
+      "id": "93d9a728-5fe8-41b6-9543-708bf62f7d62",
+      "name": "Burger Special",
+      "kind": "fixed",
+      "value": 5200,
+      "starts_at": "2026-12-20T09:05:28.059Z",
+      "ends_at": "2027-01-04T09:05:28.059Z",
+      "enabled": true,
+      "promotion_products": [
+        {
+          "quantity": 1,
+          "product_id": "e4020c75-e149-404e-b433-0f5015d9f866"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "id": 1,
+    "name": "Woodview Butchery",
+    "address": "Phoenix, KwaZulu-Natal",
+    "phone": "",
+    "whatsapp": "",
+    "ordering_enabled": true,
+    "auto_accept": false,
+    "cooking_enabled": true,
+    "cooking_method": "free",
+    "cooking_fee_cents": 0,
+    "minimum_lead_minutes": 30,
+    "maximum_advance_days": 7,
+    "collection_interval_minutes": 30,
+    "trading_hours": [
+      {
+        "day": 0,
+        "opens": "08:00",
+        "closes": "15:00",
+        "enabled": true
+      },
+      {
+        "day": 1,
+        "opens": "08:00",
+        "closes": "18:00",
+        "enabled": true
+      },
+      {
+        "day": 2,
+        "opens": "08:00",
+        "closes": "18:00",
+        "enabled": true
+      },
+      {
+        "day": 3,
+        "opens": "08:00",
+        "closes": "18:00",
+        "enabled": true
+      },
+      {
+        "day": 4,
+        "opens": "08:00",
+        "closes": "18:00",
+        "enabled": true
+      },
+      {
+        "day": 5,
+        "opens": "08:00",
+        "closes": "18:00",
+        "enabled": true
+      },
+      {
+        "day": 6,
+        "opens": "08:00",
+        "closes": "18:00",
+        "enabled": true
+      }
+    ],
+    "unavailable_dates": [],
+    "customer_notifications": {
+      "new": true,
+      "ready": true,
+      "edited": true,
+      "declined": true,
+      "cancelled": true,
+      "confirmed": true
+    },
+    "audible_alerts": true,
+    "staff_whatsapp_alerts": false
+  }
+}

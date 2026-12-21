@@ -1,0 +1,20 @@
+<section class="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14">
+  <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Visit Woodview Butchery</h1>
+  <p class="mt-2 text-stone-600">Collect your order in store.</p>
+  @if (store.settings(); as settings) {
+    <div class="mt-7 grid gap-5 md:grid-cols-2">
+      <article class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+        <h2 class="text-xl font-bold">Store details</h2>
+        <p class="mt-4 text-stone-700">{{ settings.address }}</p>
+        @if (settings.phone) { <a class="mt-4 block font-semibold text-brand-700 hover:underline" [href]="'tel:' + settings.phone">{{ settings.phone }}</a> }
+        @if (settings.whatsapp) { <a class="mt-4 block font-semibold text-brand-700 hover:underline" [href]="'https://wa.me/' + settings.whatsapp" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> }
+      </article>
+      <article class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+        <h2 class="text-xl font-bold">Trading hours</h2>
+        @for (day of settings.trading_hours; track day.day) {
+          <div class="mt-3 flex justify-between gap-4 border-b border-stone-100 pb-2 text-sm"><span>{{ days[day.day] }}</span><span class="font-medium">{{ day.enabled ? day.opens + ' – ' + day.closes : 'Closed' }}</span></div>
+        }
+      </article>
+    </div>
+  } @else { <p class="mt-6" role="status">{{ store.error() || 'Loading store details…' }}</p> }
+</section>

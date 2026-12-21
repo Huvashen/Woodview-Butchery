@@ -1,0 +1,31 @@
+<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+  <a [routerLink]="['/product', product().slug]" class="relative block overflow-hidden bg-stone-100" [attr.aria-label]="'View ' + product().name">
+    <img class="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105" [src]="image()" [alt]="product().name" loading="lazy" />
+    @if (price() < product().price_cents) {
+      <span class="absolute left-3 top-3 rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white">Special</span>
+    }
+  </a>
+  <div class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+    <div>
+      <h3 class="text-lg font-bold tracking-tight text-stone-900">{{ product().name }}</h3>
+      <p class="mt-1 text-sm leading-relaxed text-stone-600">{{ product().description }}</p>
+    </div>
+    <div class="mt-auto">
+      @if (product().cooking_allowed) {
+        <p class="mb-2 text-xs font-semibold text-brand-700">Available raw or braaied</p>
+      }
+      <div class="flex flex-wrap items-baseline gap-x-2">
+        <span class="text-xl font-extrabold text-stone-900">{{ formatRand(price()) }}</span>
+        <span class="text-sm text-stone-500">/ {{ product().unit }}</span>
+        @if (price() < product().price_cents) {
+          <s class="text-sm text-stone-500">{{ formatRand(product().price_cents) }}</s>
+        }
+      </div>
+      @if (available()) {
+        <a [routerLink]="['/product', product().slug]" class="mt-4 block rounded-xl bg-brand-700 px-4 py-3 text-center text-sm font-bold text-white hover:bg-brand-800">Add to order</a>
+      } @else {
+        <span class="mt-4 block rounded-xl bg-stone-100 px-4 py-3 text-center text-sm font-semibold text-stone-500">Unavailable</span>
+      }
+    </div>
+  </div>
+</article>

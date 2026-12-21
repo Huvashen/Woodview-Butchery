@@ -25,6 +25,8 @@ values ('YOUR_AUTH_USER_UUID');
 
 Database migration tests are available with `npm ci` and `npm test` in the `supabase` directory.
 
+Without a local configuration file, the public storefront displays the representative sample catalogue. Run `npm run export:preview` in `supabase` to regenerate the preview from the seed data. A configured Supabase connection is required for live orders and admin operations.
+
 ## Architecture
 
 - `frontend/src/app/core` contains shared infrastructure, application-wide services and guards.
