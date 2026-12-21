@@ -10,6 +10,9 @@ export const routes: Routes = [
     { path: 'orders', loadComponent: () => import('./features/admin/presentation/orders-dashboard.component').then((module) => module.OrdersDashboardComponent), title: 'Orders | Woodview Admin' },
     { path: 'orders/new', loadComponent: () => import('./features/admin/presentation/admin-order-editor.component').then((module) => module.AdminOrderEditorComponent) },
     { path: 'orders/:id/edit', loadComponent: () => import('./features/admin/presentation/admin-order-editor.component').then((module) => module.AdminOrderEditorComponent) },
+    { path: 'products', loadComponent: () => import('./features/admin/presentation/products-page.component').then((module) => module.ProductsPageComponent), title: 'Products | Woodview Admin' },
+    { path: 'products/new', loadComponent: () => import('./features/admin/presentation/product-editor.component').then((module) => module.ProductEditorComponent) },
+    { path: 'products/:id/edit', loadComponent: () => import('./features/admin/presentation/product-editor.component').then((module) => module.ProductEditorComponent) },
   ] },
   {
     path: '',
