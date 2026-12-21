@@ -1,0 +1,14 @@
+<main class="grid min-h-screen bg-brand-900 px-5 py-12 text-stone-900 sm:place-items-center">
+  <section class="mx-auto w-full max-w-md self-center rounded-3xl bg-white p-7 shadow-xl sm:p-10">
+    <a routerLink="/" class="inline-block text-xl font-black tracking-tight text-brand-900">WOODVIEW <span class="block text-xs tracking-[0.25em]">BUTCHERY</span></a>
+    <h1 class="mt-8 text-3xl font-extrabold">Staff sign-in</h1>
+    <p class="mt-2 text-sm text-stone-600">Sign in to manage orders and the store.</p>
+    <form (ngSubmit)="login()" class="mt-7 space-y-4">
+      <label class="block text-sm font-semibold">Email<input name="email" type="email" required autocomplete="username" [(ngModel)]="email" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3" /></label>
+      <label class="block text-sm font-semibold">Password<input name="password" type="password" required autocomplete="current-password" [(ngModel)]="password" class="mt-1 block w-full rounded-xl border border-stone-300 px-4 py-3" /></label>
+      @if (error()) { <p role="alert" class="rounded-xl bg-red-50 p-3 text-sm text-red-800">{{ error() }}</p> }
+      <button type="submit" [disabled]="busy() || !email || !password" class="w-full rounded-xl bg-brand-700 p-4 font-bold text-white disabled:opacity-50">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
+    </form>
+    <a routerLink="/" class="mt-6 inline-block text-sm font-semibold text-brand-700">← Return to customer site</a>
+  </section>
+</main>

@@ -115,3 +115,28 @@ describe('guest checkout and tracking', () => {
     }
   });
 });
+
+describe('admin order lifecycle', () => {
+  it('requires admin access, reserves stock, edits atomically and restores stock on cancellation', async () => {
+    const product = (await database.query("update public.products set track_stock = true, stock_quantity = 2000 where slug = 'lamb-chops' returning id")).rows[0];
+    const item = { product_id: product.id, quantity: 500, preparation: 'raw', options: [], instructions: '' };
+    await database.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${adminId}', false);`);
+    try {
+      const request = { submission_id: '30000000-0000-4000-8000-000000000001', customer_name: 'Test Customer', cellphone: '0821234567', collection_asap: true, expected_total_cents: 7500, items: [item] };
+      const receipt = (await database.query("select public.place_order($1::jsonb,'manual') as receipt", [JSON.stringify(request)])).rows[0].receipt;
+      const order = (await database.query('select * from public.orders where reference = $1',[receipt.reference])).rows[0];
+      await database.query('select set_config($1,$2,false)', ['request.jwt.claim.sub', customerId]);
+      await assert.rejects(database.query("select public.transition_order($1,'confirmed')", [order.id]), /Administrator access required/);
+      await database.query('select set_config($1,$2,false)', ['request.jwt.claim.sub', adminId]);
+      await database.query("select public.transition_order($1,'confirmed')",[order.id]);
+      await database.query("select public.transition_order($1,'confirmed')",[order.id]);
+      assert.equal((await database.query('select stock_quantity from public.products where id=$1',[product.id])).rows[0].stock_quantity,1500);
+      const confirmed = (await database.query('select updated_at::text as updated_at from public.orders where id=$1',[order.id])).rows[0];
+      await database.query("select public.edit_order($1,$2::jsonb,'updated',$3,15000)",[order.id,JSON.stringify([{...item,quantity:1000}]),confirmed.updated_at]);
+      assert.equal((await database.query('select stock_quantity from public.products where id=$1',[product.id])).rows[0].stock_quantity,1000);
+      await assert.rejects(database.query("select public.transition_order($1,'completed',15000)",[order.id]),/transition is not permitted/);
+      await database.query("select public.transition_order($1,'cancelled')",[order.id]);
+      assert.equal((await database.query('select stock_quantity from public.products where id=$1',[product.id])).rows[0].stock_quantity,2000);
+    } finally { await database.exec("reset role; select set_config('request.jwt.claim.sub','',false); update public.products set track_stock=false,stock_quantity=null where slug='lamb-chops';"); }
+  });
+});

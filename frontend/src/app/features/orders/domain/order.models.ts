@@ -48,6 +48,7 @@ export interface OrderItem {
   options_cents: number;
   cooking_cents: number;
   subtotal_cents: number;
+  stock_quantity?: number;
 }
 
 export interface Order {
