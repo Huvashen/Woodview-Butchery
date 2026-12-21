@@ -1,3 +1,20 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+const cataloguePage = () => import('./features/catalogue/presentation/catalogue-page/catalogue-page.component').then((module) => module.CataloguePageComponent);
+
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./features/catalogue/presentation/storefront-layout/storefront-layout.component').then((module) => module.StorefrontLayoutComponent),
+    children: [
+      { path: '', pathMatch: 'full', loadComponent: cataloguePage, data: { section: 'home' }, title: 'Woodview Butchery' },
+      { path: 'fresh-meat', loadComponent: cataloguePage, data: { section: 'fresh-meat' }, title: 'Fresh Meat | Woodview Butchery' },
+      { path: 'cooked-meals', loadComponent: cataloguePage, data: { section: 'cooked-meals' }, title: 'Cooked Meals | Woodview Butchery' },
+      { path: 'braai-packs', loadComponent: cataloguePage, data: { section: 'braai-packs' }, title: 'Braai Packs | Woodview Butchery' },
+      { path: 'specials', loadComponent: cataloguePage, data: { section: 'specials' }, title: 'Specials | Woodview Butchery' },
+      { path: 'product/:slug', loadComponent: () => import('./features/catalogue/presentation/product-page/product-page.component').then((module) => module.ProductPageComponent) },
+      { path: 'contact', loadComponent: () => import('./features/catalogue/presentation/contact-page/contact-page.component').then((module) => module.ContactPageComponent), title: 'Contact | Woodview Butchery' },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];
