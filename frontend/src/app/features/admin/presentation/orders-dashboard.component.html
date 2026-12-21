@@ -1,32 +1,244 @@
-<header class="flex flex-wrap items-start justify-between gap-4"><div><h1 class="text-3xl font-black tracking-tight sm:text-4xl">Orders</h1><p class="mt-1 text-stone-600">{{ newCount() }} awaiting acceptance</p></div><div class="flex flex-wrap gap-2"><button type="button" (click)="enableSound()" [disabled]="soundEnabled()" class="rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold">{{ soundEnabled() ? 'Sound enabled' : 'Enable sound' }}</button><button type="button" (click)="refresh()" class="rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold">Refresh</button><a routerLink="/admin/orders/new" class="rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white">+ Manual order</a></div></header>
+<header class="flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-black tracking-tight sm:text-4xl">Orders</h1>
+    <p class="mt-1 text-stone-600">{{ newCount() }} awaiting acceptance</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      (click)="enableSound()"
+      [disabled]="soundEnabled()"
+      class="rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold"
+    >
+      {{ soundEnabled() ? 'Sound enabled' : 'Enable sound' }}</button
+    ><button
+      type="button"
+      (click)="refresh()"
+      class="rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold"
+    >
+      Refresh</button
+    ><a
+      routerLink="/admin/orders/new"
+      class="rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white"
+      >+ Manual order</a
+    >
+  </div>
+</header>
 <div class="mt-6 grid gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:grid-cols-3">
-  <label class="text-sm font-semibold">Search<input type="search" placeholder="Reference, customer or phone" [ngModel]="search()" (ngModelChange)="search.set($event)" class="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
-  <label class="text-sm font-semibold">Status<select [ngModel]="status()" (ngModelChange)="status.set($event)" class="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal"><option value="all">All statuses</option>@for (state of statuses; track state) { <option [value]="state">{{ state }}</option> }</select></label>
-  <label class="text-sm font-semibold">Collection date<input type="date" [ngModel]="date()" (ngModelChange)="date.set($event)" class="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal" /></label>
+  <label class="text-sm font-semibold"
+    >Search<input
+      type="search"
+      placeholder="Reference, customer or phone"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+      class="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal"
+  /></label>
+  <label class="text-sm font-semibold"
+    >Status<select
+      [ngModel]="status()"
+      (ngModelChange)="status.set($event)"
+      class="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal"
+    >
+      <option value="all">All statuses</option>
+      @for (state of statuses; track state) {
+        <option [value]="state">{{ state }}</option>
+      }
+    </select></label
+  >
+  <label class="text-sm font-semibold"
+    >Collection date<input
+      type="date"
+      [ngModel]="date()"
+      (ngModelChange)="date.set($event)"
+      class="mt-1 block w-full rounded-lg border border-stone-300 p-3 font-normal"
+  /></label>
 </div>
-@if (error()) { <p role="alert" class="mt-4 rounded-xl bg-red-50 p-4 text-red-800">{{ error() }}</p> }
+@if (error()) {
+  <p role="alert" class="mt-4 rounded-xl bg-red-50 p-4 text-red-800">{{ error() }}</p>
+}
 <div class="mt-6 grid gap-5 xl:grid-cols-[1fr_1.15fr]">
   <section class="space-y-3" aria-label="Order list">
-    @if (loading()) { <p role="status">Loading orders…</p> }
-    @else if (!filtered().length) { <div class="rounded-2xl border border-stone-200 bg-white p-8 text-center text-stone-600">No orders found.</div> }
+    @if (loading()) {
+      <p role="status">Loading orders…</p>
+    } @else if (!filtered().length) {
+      <div class="rounded-2xl border border-stone-200 bg-white p-8 text-center text-stone-600">
+        No orders found.
+      </div>
+    }
     @for (order of filtered(); track order.id) {
-      <button type="button" (click)="select(order)" class="block w-full rounded-2xl border border-stone-200 bg-white p-4 text-left shadow-sm hover:border-brand-700" [class.border-brand-700]="selectedId() === order.id">
-        <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-bold text-brand-700">{{ order.reference }}</span><span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold capitalize" [class.bg-amber-100]="order.status === 'new'" [class.text-amber-900]="order.status === 'new'">{{ order.status }}</span></div>
-        <h2 class="mt-2 text-lg font-bold">{{ order.customer_name }}</h2><p class="mt-1 text-sm text-stone-600">{{ order.order_items.length }} lines · {{ order.source }} · {{ formatTime(order.collection_at) }}</p><p class="mt-3 font-bold">{{ formatRand(order.estimated_total_cents) }}</p>
+      <button
+        type="button"
+        (click)="select(order)"
+        class="block w-full rounded-2xl border border-stone-200 bg-white p-4 text-left shadow-sm hover:border-brand-700"
+        [class.border-brand-700]="selectedId() === order.id"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-brand-700">{{ order.reference }}</span
+          ><span
+            class="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold capitalize"
+            [class.bg-amber-100]="order.status === 'new'"
+            [class.text-amber-900]="order.status === 'new'"
+            >{{ order.status }}</span
+          >
+        </div>
+        <h2 class="mt-2 text-lg font-bold">{{ order.customer_name }}</h2>
+        <p class="mt-1 text-sm text-stone-600">
+          {{ order.order_items.length }} lines · {{ order.source }} ·
+          {{ formatTime(order.collection_at) }}
+        </p>
+        <p class="mt-3 font-bold">{{ formatRand(order.estimated_total_cents) }}</p>
       </button>
     }
   </section>
   @if (selected(); as order) {
-    <section class="h-fit space-y-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7" aria-label="Order details">
-      <div class="flex flex-wrap justify-between gap-2"><div><p class="text-sm font-bold text-brand-700">{{ order.reference }}</p><h2 class="mt-1 text-2xl font-black">{{ order.customer_name }}</h2><a [href]="'tel:' + order.cellphone" class="text-sm text-brand-700 underline">{{ order.cellphone }}</a></div><span class="h-fit rounded-full bg-stone-100 px-3 py-1 text-sm font-bold capitalize">{{ order.status }}</span></div>
-      <div class="rounded-xl bg-stone-100 p-4"><p class="font-semibold">Collection</p><p>{{ formatTime(order.collection_at) }} · {{ order.collection_asap ? 'ASAP' : 'Scheduled' }}</p>@if (order.instructions) { <p class="mt-2 text-sm">{{ order.instructions }}</p> }</div>
-      <div><h3 class="font-bold">Items</h3>@for (item of order.order_items; track item.id) { <div class="flex justify-between gap-3 border-b border-stone-100 py-3"><div><p class="font-bold">{{ item.product_name }}</p><p class="text-sm capitalize text-stone-600">{{ formatQuantity(item.quantity,item.unit) }} · {{ item.preparation === 'meal' ? 'Cooked meal' : item.preparation }}</p>@for (option of item.options; track option.option_id) { <p class="text-sm text-stone-600">{{ option.option_label }}: {{ option.choice_label }}</p> }@if (item.instructions) { <p class="mt-1 text-sm italic">{{ item.instructions }}</p> }</div><p class="shrink-0 font-semibold">{{ formatRand(item.subtotal_cents) }}</p></div> }</div>
-      <dl class="space-y-2"><div class="flex justify-between text-lg font-bold"><dt>Estimated total</dt><dd>{{ formatRand(order.estimated_total_cents) }}</dd></div>@if (order.actual_paid_cents !== null) { <div class="flex justify-between font-bold text-green-700"><dt>Actual amount paid</dt><dd>{{ formatRand(order.actual_paid_cents) }}</dd></div> }</dl>
-      @if (actions[order.status].length) { <div class="flex flex-wrap gap-2">@for (action of actions[order.status]; track action.status) { <button type="button" (click)="requestAction(action.status, order)" class="rounded-lg bg-brand-700 px-4 py-3 text-sm font-bold text-white" [class.bg-stone-600]="action.status === 'cancelled' || action.status === 'declined'">{{ action.label }}</button> }<a [routerLink]="['/admin/orders',order.id,'edit']" class="rounded-lg border border-brand-700 px-4 py-3 text-sm font-bold text-brand-700">Edit order</a></div> }
-      @if (pendingAction(); as action) { <div class="rounded-xl border border-brand-700/30 bg-cream p-4"><h3 class="font-bold capitalize">Confirm {{ action }}</h3>@if (action === 'completed') { <label class="mt-2 block text-sm font-semibold">Amount paid (R)<input type="number" min="0" step="0.01" [ngModel]="paidAmount()" (ngModelChange)="paidAmount.set($event)" class="mt-1 block w-full rounded-lg border border-stone-300 bg-white p-3" /></label><p class="mt-2 text-sm">Confirm that payment was received and the order collected.</p> }<div class="mt-4 flex gap-3"><button type="button" (click)="applyAction()" [disabled]="busy() || (action === 'completed' && paidAmount() === null)" class="rounded-lg bg-brand-700 px-4 py-3 text-sm font-bold text-white disabled:opacity-50">Confirm</button><button type="button" (click)="pendingAction.set(null)" class="px-4 py-3 text-sm font-semibold">Back</button></div></div> }
-      <div><h3 class="font-bold">Order history</h3>@for (event of order.order_events; track event.id) { <div class="flex justify-between gap-3 border-b border-stone-100 py-2 text-sm"><span class="capitalize">{{ event.event_type.replaceAll('_',' ') }} · {{ event.status }}</span><span class="text-stone-500">{{ formatTime(event.created_at) }}</span></div> }</div>
-      @if(order.notification_outbox.length){<div><h3 class="font-bold">WhatsApp notifications</h3>@for(notification of order.notification_outbox;track notification.id){<div class="border-b border-stone-100 py-2 text-sm"><div class="flex justify-between gap-3 capitalize"><span>{{ notification.audience }} · {{ notification.event_key }}</span><span class="font-semibold">{{ notification.status }}</span></div>@if(notification.last_error){<p class="mt-1 text-red-700">{{ notification.last_error }}</p>}</div>}</div>}
-      <a [routerLink]="['/track',order.tracking_token]" target="_blank" class="text-sm font-bold text-brand-700 underline">Open customer tracking link</a>
+    <section
+      class="h-fit space-y-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7"
+      aria-label="Order details"
+    >
+      <div class="flex flex-wrap justify-between gap-2">
+        <div>
+          <p class="text-sm font-bold text-brand-700">{{ order.reference }}</p>
+          <h2 class="mt-1 text-2xl font-black">{{ order.customer_name }}</h2>
+          <a [href]="'tel:' + order.cellphone" class="text-sm text-brand-700 underline">{{
+            order.cellphone
+          }}</a>
+        </div>
+        <span class="h-fit rounded-full bg-stone-100 px-3 py-1 text-sm font-bold capitalize">{{
+          order.status
+        }}</span>
+      </div>
+      <div class="rounded-xl bg-stone-100 p-4">
+        <p class="font-semibold">Collection</p>
+        <p>
+          {{ formatTime(order.collection_at) }} · {{ order.collection_asap ? 'ASAP' : 'Scheduled' }}
+        </p>
+        @if (order.instructions) {
+          <p class="mt-2 text-sm">{{ order.instructions }}</p>
+        }
+      </div>
+      <div>
+        <h3 class="font-bold">Items</h3>
+        @for (item of order.order_items; track item.id) {
+          <div class="flex justify-between gap-3 border-b border-stone-100 py-3">
+            <div>
+              <p class="font-bold">{{ item.product_name }}</p>
+              <p class="text-sm capitalize text-stone-600">
+                {{ formatQuantity(item.quantity, item.unit) }} ·
+                {{ item.preparation === 'meal' ? 'Cooked meal' : item.preparation }}
+              </p>
+              @for (option of item.options; track option.option_id) {
+                <p class="text-sm text-stone-600">
+                  {{ option.option_label }}: {{ option.choice_label }}
+                </p>
+              }
+              @if (item.instructions) {
+                <p class="mt-1 text-sm italic">{{ item.instructions }}</p>
+              }
+            </div>
+            <p class="shrink-0 font-semibold">{{ formatRand(item.subtotal_cents) }}</p>
+          </div>
+        }
+      </div>
+      <dl class="space-y-2">
+        <div class="flex justify-between text-lg font-bold">
+          <dt>Estimated total</dt>
+          <dd>{{ formatRand(order.estimated_total_cents) }}</dd>
+        </div>
+        @if (order.actual_paid_cents !== null) {
+          <div class="flex justify-between font-bold text-green-700">
+            <dt>Actual amount paid</dt>
+            <dd>{{ formatRand(order.actual_paid_cents) }}</dd>
+          </div>
+        }
+      </dl>
+      @if (actions[order.status].length) {
+        <div class="flex flex-wrap gap-2">
+          @for (action of actions[order.status]; track action.status) {
+            <button
+              type="button"
+              (click)="requestAction(action.status, order)"
+              class="rounded-lg bg-brand-700 px-4 py-3 text-sm font-bold text-white"
+              [class.bg-stone-600]="action.status === 'cancelled' || action.status === 'declined'"
+            >
+              {{ action.label }}
+            </button>
+          }
+          <a
+            [routerLink]="['/admin/orders', order.id, 'edit']"
+            class="rounded-lg border border-brand-700 px-4 py-3 text-sm font-bold text-brand-700"
+            >Edit order</a
+          >
+        </div>
+      }
+      @if (pendingAction(); as action) {
+        <div class="rounded-xl border border-brand-700/30 bg-cream p-4">
+          <h3 class="font-bold capitalize">Confirm {{ action }}</h3>
+          @if (action === 'completed') {
+            <label class="mt-2 block text-sm font-semibold"
+              >Amount paid (R)<input
+                type="number"
+                min="0"
+                step="0.01"
+                [ngModel]="paidAmount()"
+                (ngModelChange)="paidAmount.set($event)"
+                class="mt-1 block w-full rounded-lg border border-stone-300 bg-white p-3"
+            /></label>
+            <p class="mt-2 text-sm">Confirm that payment was received and the order collected.</p>
+          }
+          <div class="mt-4 flex gap-3">
+            <button
+              type="button"
+              (click)="applyAction()"
+              [disabled]="busy() || (action === 'completed' && paidAmount() === null)"
+              class="rounded-lg bg-brand-700 px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+            >
+              Confirm</button
+            ><button
+              type="button"
+              (click)="pendingAction.set(null)"
+              class="px-4 py-3 text-sm font-semibold"
+            >
+              Back
+            </button>
+          </div>
+        </div>
+      }
+      <div>
+        <h3 class="font-bold">Order history</h3>
+        @for (event of order.order_events; track event.id) {
+          <div class="flex justify-between gap-3 border-b border-stone-100 py-2 text-sm">
+            <span class="capitalize"
+              >{{ event.event_type.replaceAll('_', ' ') }} · {{ event.status }}</span
+            ><span class="text-stone-500">{{ formatTime(event.created_at) }}</span>
+          </div>
+        }
+      </div>
+      @if (order.notification_outbox.length) {
+        <div>
+          <h3 class="font-bold">WhatsApp notifications</h3>
+          @for (notification of order.notification_outbox; track notification.id) {
+            <div class="border-b border-stone-100 py-2 text-sm">
+              <div class="flex justify-between gap-3 capitalize">
+                <span>{{ notification.audience }} · {{ notification.event_key }}</span
+                ><span class="font-semibold">{{ notification.status }}</span>
+              </div>
+              @if (notification.last_error) {
+                <p class="mt-1 text-red-700">{{ notification.last_error }}</p>
+              }
+            </div>
+          }
+        </div>
+      }
+      <a
+        [routerLink]="['/track', order.tracking_token]"
+        target="_blank"
+        class="text-sm font-bold text-brand-700 underline"
+        >Open customer tracking link</a
+      >
     </section>
-  } @else { <div class="h-fit rounded-2xl border border-stone-200 bg-white p-8 text-center text-stone-500">Select an order to view details.</div> }
+  } @else {
+    <div class="h-fit rounded-2xl border border-stone-200 bg-white p-8 text-center text-stone-500">
+      Select an order to view details.
+    </div>
+  }
 </div>

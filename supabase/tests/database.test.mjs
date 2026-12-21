@@ -142,6 +142,22 @@ describe('admin order lifecycle', () => {
       assert.equal((await database.query('select stock_quantity from public.products where id=$1',[product.id])).rows[0].stock_quantity,2000);
     } finally { await database.exec("reset role; select set_config('request.jwt.claim.sub','',false); update public.products set track_stock=false,stock_quantity=null where slug='lamb-chops';"); }
   });
+
+  it('records the actual payment and collection while preserving the original price snapshot', async () => {
+    const product=(await database.query("select id from public.products where slug='boerewors'")).rows[0];
+    await database.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${adminId}',false);`);
+    try {
+      const request={submission_id:'30000000-0000-4000-8000-000000000002',customer_name:'Test Customer',cellphone:'0821234567',collection_asap:true,items:[{product_id:product.id,quantity:500,preparation:'raw',options:[],instructions:''}],expected_total_cents:5000};
+      const receipt=(await database.query("select public.place_order($1::jsonb,'manual') as receipt",[JSON.stringify(request)])).rows[0].receipt;
+      const order=(await database.query('select id from public.orders where reference=$1',[receipt.reference])).rows[0];
+      await database.query('update public.products set price_cents=11000 where id=$1',[product.id]);
+      for(const status of ['confirmed','preparing','ready'])await database.query('select public.transition_order($1,$2::public.order_status)',[order.id,status]);
+      await assert.rejects(database.query("select public.transition_order($1,'completed')",[order.id]),/actual amount paid/);
+      await database.query("select public.transition_order($1,'completed',5300)",[order.id]);
+      const completed=(await database.query('select status,actual_paid_cents,estimated_total_cents,paid_at,collected_at from public.orders where id=$1',[order.id])).rows[0];
+      assert.equal(completed.status,'completed');assert.equal(completed.actual_paid_cents,5300);assert.equal(completed.estimated_total_cents,5000);assert.ok(completed.paid_at);assert.ok(completed.collected_at);
+    }finally{await database.exec("reset role; select set_config('request.jwt.claim.sub','',false); update public.products set price_cents=10000 where slug='boerewors';");}
+  });
 });
 
 describe('store configuration', () => {

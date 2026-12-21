@@ -24,5 +24,5 @@ export const appConfig: ApplicationConfig = {
     { provide: ADMIN_ORDERS_REPOSITORY, useExisting: SupabaseAdminOrdersRepository },
     { provide: ADMIN_CATALOGUE_REPOSITORY, useExisting: SupabaseAdminCatalogueRepository },
     { provide: ADMIN_SETTINGS_REPOSITORY, useExisting: SupabaseAdminSettingsRepository },
-  ]
+  ],
 };

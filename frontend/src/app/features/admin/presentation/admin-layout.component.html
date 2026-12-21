@@ -1,13 +1,60 @@
 <div class="min-h-screen bg-stone-100 lg:grid lg:grid-cols-[230px_1fr]">
   <aside class="bg-brand-900 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-    <div class="flex items-center justify-between gap-4 px-5 py-6 lg:block"><a routerLink="/admin/orders" class="text-2xl font-black tracking-tight">WOODVIEW<span class="block text-xs tracking-[0.3em]">BUTCHERY ADMIN</span></a><button type="button" (click)="logout()" class="rounded-lg border border-white/30 px-3 py-2 text-sm font-semibold lg:hidden">Sign out</button></div>
-    <nav aria-label="Admin navigation" class="flex gap-2 overflow-x-auto px-4 pb-4 lg:flex-col lg:pt-6">
-      <a routerLink="/admin/orders" routerLinkActive="bg-white/15 font-bold" class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10">Orders</a>
-      <a routerLink="/admin/products" routerLinkActive="bg-white/15 font-bold" class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10">Products</a>
-      <a routerLink="/admin/specials" routerLinkActive="bg-white/15 font-bold" class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10">Specials</a>
-      <a routerLink="/admin/settings" routerLinkActive="bg-white/15 font-bold" class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10">Settings</a>
+    <div class="flex items-center justify-between gap-4 px-5 py-6 lg:block">
+      <a routerLink="/admin/orders" class="text-2xl font-black tracking-tight"
+        >WOODVIEW<span class="block text-xs tracking-[0.3em]">BUTCHERY ADMIN</span></a
+      ><button
+        type="button"
+        (click)="logout()"
+        class="rounded-lg border border-white/30 px-3 py-2 text-sm font-semibold lg:hidden"
+      >
+        Sign out
+      </button>
+    </div>
+    <nav
+      aria-label="Admin navigation"
+      class="flex gap-2 overflow-x-auto px-4 pb-4 lg:flex-col lg:pt-6"
+    >
+      <a
+        routerLink="/admin/orders"
+        routerLinkActive="bg-white/15 font-bold"
+        class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10"
+        >Orders</a
+      >
+      <a
+        routerLink="/admin/products"
+        routerLinkActive="bg-white/15 font-bold"
+        class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10"
+        >Products</a
+      >
+      <a
+        routerLink="/admin/specials"
+        routerLinkActive="bg-white/15 font-bold"
+        class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10"
+        >Specials</a
+      >
+      <a
+        routerLink="/admin/settings"
+        routerLinkActive="bg-white/15 font-bold"
+        class="shrink-0 rounded-xl px-4 py-3 hover:bg-white/10"
+        >Settings</a
+      >
     </nav>
-    <div class="hidden px-5 pb-6 lg:mt-auto lg:block"><a routerLink="/" class="block py-3 text-sm text-stone-200">Customer website ↗</a><button type="button" (click)="logout()" class="w-full rounded-lg border border-white/30 p-3 text-left text-sm font-semibold">Sign out</button></div>
+    <div class="hidden px-5 pb-6 lg:mt-auto lg:block">
+      <a routerLink="/" class="block py-3 text-sm text-stone-200">Customer website ↗</a
+      ><button
+        type="button"
+        (click)="logout()"
+        class="w-full rounded-lg border border-white/30 p-3 text-left text-sm font-semibold"
+      >
+        Sign out
+      </button>
+    </div>
   </aside>
-  <main class="min-w-0 p-4 sm:p-8 lg:p-10">@if (error()) { <p role="alert" class="mb-4 rounded-lg bg-red-50 p-3 text-red-800">{{ error() }}</p> }<router-outlet /></main>
+  <main class="min-w-0 p-4 sm:p-8 lg:p-10">
+    @if (error()) {
+      <p role="alert" class="mb-4 rounded-lg bg-red-50 p-3 text-red-800">{{ error() }}</p>
+    }
+    <router-outlet />
+  </main>
 </div>

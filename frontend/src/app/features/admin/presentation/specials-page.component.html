@@ -1,5 +1,156 @@
-<header class="flex flex-wrap justify-between gap-3"><div><h1 class="text-3xl font-black sm:text-4xl">Specials</h1><p class="mt-1 text-stone-600">Manage current, upcoming and expired promotions.</p></div><button type="button" (click)="startNew()" class="h-fit rounded-xl bg-brand-700 px-5 py-3 font-bold text-white">+ Add special</button></header>
-@if(error()){<p role="alert" class="mt-4 rounded-xl bg-red-50 p-4 text-red-800">{{ error() }}</p>}
-<div class="mt-6 grid gap-5 xl:grid-cols-2"><section class="space-y-3">@if(loading()){<p role="status">Loading specials…</p>}@else if(!promotions().length){<p class="rounded-xl bg-white p-5">No promotions found.</p>}@for(promotion of promotions();track promotion.id){<article class="rounded-2xl border border-stone-200 bg-white p-5"><div class="flex justify-between gap-2"><h2 class="text-lg font-bold">{{ promotion.name }}</h2><span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold">{{ status(promotion) }}</span></div><p class="mt-2 font-semibold text-brand-700">{{ promotion.kind === 'percentage' ? promotion.value+'% discount' : formatRand(promotion.value)+(promotion.kind==='combo'?' combo':' special price') }}</p><p class="mt-2 text-sm text-stone-600">{{ formatTime(promotion.starts_at) }} – {{ formatTime(promotion.ends_at) }}</p><p class="mt-2 text-sm text-stone-600">{{ promotion.promotion_products.length }} eligible products</p><button type="button" (click)="edit(promotion)" class="mt-4 rounded-lg border border-brand-700 px-4 py-2 font-bold text-brand-700">Edit special</button></article>}</section>
-@if(draft();as current){<form (ngSubmit)="save()" class="h-fit space-y-4 rounded-2xl border border-stone-200 bg-white p-6"><h2 class="text-xl font-bold">{{ original()?'Edit special':'New special' }}</h2><label class="block text-sm font-semibold">Name<input name="name" required [ngModel]="current.name" (ngModelChange)="patch({name:$event})" class="mt-1 w-full rounded-lg border border-stone-300 p-3"/></label><div class="grid gap-3 sm:grid-cols-2"><label class="text-sm font-semibold">Type<select name="kind" [ngModel]="current.kind" (ngModelChange)="changeKind($event)" class="mt-1 w-full rounded-lg border border-stone-300 p-3"><option value="fixed">Special price</option><option value="percentage">Percentage off</option><option value="combo">Combo deal</option></select></label><label class="text-sm font-semibold">{{ current.kind==='percentage'?'Discount (%)':'Price (R)' }}<input name="value" type="number" min="0" [step]="current.kind==='percentage'?1:0.01" [ngModel]="current.kind==='percentage'?current.value:current.value/100" (ngModelChange)="setValue($event)" class="mt-1 w-full rounded-lg border border-stone-300 p-3"/></label><label class="text-sm font-semibold">Starts (SA time)<input name="start" type="datetime-local" [ngModel]="starts()" (ngModelChange)="starts.set($event)" class="mt-1 w-full rounded-lg border border-stone-300 p-3"/></label><label class="text-sm font-semibold">Ends (SA time)<input name="end" type="datetime-local" [ngModel]="ends()" (ngModelChange)="ends.set($event)" class="mt-1 w-full rounded-lg border border-stone-300 p-3"/></label></div><fieldset><legend class="font-bold">Eligible products</legend>@for(product of products();track product.id){<div class="flex items-center justify-between gap-3 border-b border-stone-100 py-2"><label class="flex items-center gap-2 text-sm"><input type="checkbox" [checked]="checked(product.id)" (change)="toggleProduct(product,$any($event.target).checked)"/>{{ product.name }}</label>@if(current.kind==='combo'&&checked(product.id)){<label class="text-xs">{{ product.unit==='kg'?'Grams':'Count' }}<input type="number" min="1" [name]="product.id" [ngModel]="quantity(product.id)" (ngModelChange)="setQuantity(product.id,$event)" class="ml-1 w-24 rounded-lg border border-stone-300 p-2"/></label>}</div>}</fieldset><label class="flex gap-2"><input type="checkbox" name="enabled" [ngModel]="current.enabled" (ngModelChange)="patch({enabled:$event})"/> Enabled</label><div class="flex gap-3"><button type="submit" [disabled]="busy()" class="rounded-xl bg-brand-700 px-5 py-3 font-bold text-white disabled:opacity-50">Save special</button><button type="button" (click)="draft.set(null)" class="px-4 py-3 font-semibold">Cancel</button></div></form>}
+<header class="flex flex-wrap justify-between gap-3">
+  <div>
+    <h1 class="text-3xl font-black sm:text-4xl">Specials</h1>
+    <p class="mt-1 text-stone-600">Manage current, upcoming and expired promotions.</p>
+  </div>
+  <button
+    type="button"
+    (click)="startNew()"
+    class="h-fit rounded-xl bg-brand-700 px-5 py-3 font-bold text-white"
+  >
+    + Add special
+  </button>
+</header>
+@if (error()) {
+  <p role="alert" class="mt-4 rounded-xl bg-red-50 p-4 text-red-800">{{ error() }}</p>
+}
+<div class="mt-6 grid gap-5 xl:grid-cols-2">
+  <section class="space-y-3">
+    @if (loading()) {
+      <p role="status">Loading specials…</p>
+    } @else if (!promotions().length) {
+      <p class="rounded-xl bg-white p-5">No promotions found.</p>
+    }
+    @for (promotion of promotions(); track promotion.id) {
+      <article class="rounded-2xl border border-stone-200 bg-white p-5">
+        <div class="flex justify-between gap-2">
+          <h2 class="text-lg font-bold">{{ promotion.name }}</h2>
+          <span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold">{{
+            status(promotion)
+          }}</span>
+        </div>
+        <p class="mt-2 font-semibold text-brand-700">
+          {{
+            promotion.kind === 'percentage'
+              ? promotion.value + '% discount'
+              : formatRand(promotion.value) +
+                (promotion.kind === 'combo' ? ' combo' : ' special price')
+          }}
+        </p>
+        <p class="mt-2 text-sm text-stone-600">
+          {{ formatTime(promotion.starts_at) }} – {{ formatTime(promotion.ends_at) }}
+        </p>
+        <p class="mt-2 text-sm text-stone-600">
+          {{ promotion.promotion_products.length }} eligible products
+        </p>
+        <button
+          type="button"
+          (click)="edit(promotion)"
+          class="mt-4 rounded-lg border border-brand-700 px-4 py-2 font-bold text-brand-700"
+        >
+          Edit special
+        </button>
+      </article>
+    }
+  </section>
+  @if (draft(); as current) {
+    <form
+      (ngSubmit)="save()"
+      class="h-fit space-y-4 rounded-2xl border border-stone-200 bg-white p-6"
+    >
+      <h2 class="text-xl font-bold">{{ original() ? 'Edit special' : 'New special' }}</h2>
+      <label class="block text-sm font-semibold"
+        >Name<input
+          name="name"
+          required
+          [ngModel]="current.name"
+          (ngModelChange)="patch({ name: $event })"
+          class="mt-1 w-full rounded-lg border border-stone-300 p-3"
+      /></label>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="text-sm font-semibold"
+          >Type<select
+            name="kind"
+            [ngModel]="current.kind"
+            (ngModelChange)="changeKind($event)"
+            class="mt-1 w-full rounded-lg border border-stone-300 p-3"
+          >
+            <option value="fixed">Special price</option>
+            <option value="percentage">Percentage off</option>
+            <option value="combo">Combo deal</option>
+          </select></label
+        ><label class="text-sm font-semibold"
+          >{{ current.kind === 'percentage' ? 'Discount (%)' : 'Price (R)'
+          }}<input
+            name="value"
+            type="number"
+            min="0"
+            [step]="current.kind === 'percentage' ? 1 : 0.01"
+            [ngModel]="current.kind === 'percentage' ? current.value : current.value / 100"
+            (ngModelChange)="setValue($event)"
+            class="mt-1 w-full rounded-lg border border-stone-300 p-3" /></label
+        ><label class="text-sm font-semibold"
+          >Starts (SA time)<input
+            name="start"
+            type="datetime-local"
+            [ngModel]="starts()"
+            (ngModelChange)="starts.set($event)"
+            class="mt-1 w-full rounded-lg border border-stone-300 p-3" /></label
+        ><label class="text-sm font-semibold"
+          >Ends (SA time)<input
+            name="end"
+            type="datetime-local"
+            [ngModel]="ends()"
+            (ngModelChange)="ends.set($event)"
+            class="mt-1 w-full rounded-lg border border-stone-300 p-3"
+        /></label>
+      </div>
+      <fieldset>
+        <legend class="font-bold">Eligible products</legend>
+        @for (product of products(); track product.id) {
+          <div class="flex items-center justify-between gap-3 border-b border-stone-100 py-2">
+            <label class="flex items-center gap-2 text-sm"
+              ><input
+                type="checkbox"
+                [checked]="checked(product.id)"
+                (change)="toggleProduct(product, $any($event.target).checked)"
+              />{{ product.name }}</label
+            >
+            @if (current.kind === 'combo' && checked(product.id)) {
+              <label class="text-xs"
+                >{{ product.unit === 'kg' ? 'Grams' : 'Count'
+                }}<input
+                  type="number"
+                  min="1"
+                  [name]="product.id"
+                  [ngModel]="quantity(product.id)"
+                  (ngModelChange)="setQuantity(product.id, $event)"
+                  class="ml-1 w-24 rounded-lg border border-stone-300 p-2"
+              /></label>
+            }
+          </div>
+        }
+      </fieldset>
+      <label class="flex gap-2"
+        ><input
+          type="checkbox"
+          name="enabled"
+          [ngModel]="current.enabled"
+          (ngModelChange)="patch({ enabled: $event })"
+        />
+        Enabled</label
+      >
+      <div class="flex gap-3">
+        <button
+          type="submit"
+          [disabled]="busy()"
+          class="rounded-xl bg-brand-700 px-5 py-3 font-bold text-white disabled:opacity-50"
+        >
+          Save special</button
+        ><button type="button" (click)="draft.set(null)" class="px-4 py-3 font-semibold">
+          Cancel
+        </button>
+      </div>
+    </form>
+  }
 </div>
